@@ -119,7 +119,7 @@ public class Rasterization {
 
     private static int triangulateColor(int x1, int y1, int c1, int x2, int y2, int c2, int x3, int y3, int c3, int x, int y) {
 
-        double Q = (y + y1) / (double) (y2 - y1);
+        double Q = (y - y1) / (double) (y2 - y1);
         double P = (y3 - y1) / (double) (y2 - y1);
         double gamma = (x - Q * (x2 - x1) - x1) / ((x3 - x1) - P * (x2 - x1));
         double betta = Q - gamma * P;
@@ -147,7 +147,7 @@ public class Rasterization {
         double s1 = square(x, y, x2, y2, x3, y3);
         double s2 = square(x1, y1, x, y, x3, y3);
         double s3 = square(x1, y1, x2, y2, x, y);
-        return Math.abs(s - s1 - s2 - s3) < 1e-15;
+        return Math.abs(s - s1 - s2 - s3) < 1e-7;
     }
 
     private static double square(int x1, int y1, int x2, int y2, int x3, int y3) {
