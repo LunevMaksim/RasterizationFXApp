@@ -144,9 +144,9 @@ public class Rasterization {
 
     private static boolean isPointInsideOfTriangle(int x1, int y1, int x2, int y2, int x3, int y3, int x, int y) {
         double s = square(x1, y1, x2, y2, x3, y3);
-        double s1 = square(x1, y1, x2, y2, x3, y3);
-        double s2 = square(x1, y1, x2, y2, x3, y3);
-        double s3 = square(x1, y1, x2, y2, x3, y3);
+        double s1 = square(x, y, x2, y2, x3, y3);
+        double s2 = square(x1, y1, x, y, x3, y3);
+        double s3 = square(x1, y1, x2, y2, x, y);
         return Math.abs(s - s1 - s2 - s3) < 1e-15;
     }
 

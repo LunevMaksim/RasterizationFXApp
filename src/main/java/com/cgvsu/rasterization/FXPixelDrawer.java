@@ -1,7 +1,6 @@
 package com.cgvsu.rasterization;
 
 import javafx.scene.image.PixelWriter;
-import javafx.scene.paint.Color;
 
 public class FXPixelDrawer implements PixelDrawer{
     private PixelWriter pw;
